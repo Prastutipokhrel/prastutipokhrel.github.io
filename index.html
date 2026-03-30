@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prastuti Pokhrel — Data Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0f1117;
+      --ink2: #3a3d4a;
+      --ink3: #6b7080;
+      --surface: #ffffff;
+      --surface2: #f5f4f0;
+      --accent: #1a6b5c;
+      --accent2: #c49a1a;
+      --accent3: #2d4a8a;
+      --border: rgba(15,17,23,0.1);
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'Outfit', sans-serif;
+      --mono: 'DM Mono', monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #eceae3;
+        --ink2: #b8b5aa;
+        --ink3: #7a7870;
+        --surface: #13121a;
+        --surface2: #1c1b24;
+        --accent: #3dd9b3;
+        --accent2: #f0c040;
+        --accent3: #6b9fff;
+        --border: rgba(255,255,255,0.09);
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--surface); color: var(--ink); line-height: 1.6; }
+
+    /* ── LAYOUT ── */
+    .wrap { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--surface); border-bottom: 0.5px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 900px; margin: 0 auto; padding: 0 2rem;
+      display: flex; justify-content: space-between; align-items: center; height: 60px;
+    }
+    .nav-logo { font-family: var(--serif); font-size: 1.05rem; color: var(--ink); text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--ink3); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; color: var(--ink); font-size: 1.3rem; }
+
+    /* ── HERO ── */
+    .hero { padding: 7rem 0 4rem; }
+    .hero-kicker {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent); font-family: var(--mono); margin-bottom: 1.25rem;
+    }
+    .hero-kicker::before { content: ''; display: block; width: 2.5rem; height: 1px; background: var(--accent); }
+    h1 {
+      font-family: var(--serif); font-size: clamp(3rem, 7vw, 5rem);
+      line-height: 1.03; color: var(--ink); font-weight: 400; margin-bottom: 1.5rem;
+    }
+    .hero-desc { font-size: 1.05rem; color: var(--ink2); line-height: 1.8; max-width: 560px; margin-bottom: 2.5rem; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 4rem; }
+    .btn-primary {
+      padding: 0.75rem 1.75rem; background: var(--accent); color: #fff;
+      border: none; border-radius: 4px; font-size: 0.85rem; font-weight: 500;
+      cursor: pointer; font-family: var(--sans); text-decoration: none; display: inline-block;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.82; }
+    .btn-outline {
+      padding: 0.75rem 1.75rem; background: transparent; color: var(--ink);
+      border: 0.5px solid var(--border); border-radius: 4px; font-size: 0.85rem; font-weight: 500;
+      cursor: pointer; font-family: var(--sans); text-decoration: none; display: inline-block;
+      transition: background 0.2s;
+    }
+    .btn-outline:hover { background: var(--surface2); }
+
+    .hero-stats {
+      display: flex; gap: 0; border: 0.5px solid var(--border); border-radius: 8px;
+      overflow: hidden; max-width: 480px;
+    }
+    .hero-stat {
+      flex: 1; padding: 1.25rem 1rem; text-align: center;
+      border-right: 0.5px solid var(--border);
+    }
+    .hero-stat:last-child { border-right: none; }
+    .stat-num { font-family: var(--serif); font-size: 1.8rem; color: var(--accent); display: block; }
+    .stat-lbl { font-size: 0.68rem; color: var(--ink3); font-family: var(--mono); margin-top: 0.2rem; display: block; }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 0; border-top: 0.5px solid var(--border); }
+    .sec-header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 3rem; }
+    .sec-num { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); }
+    h2 { font-family: var(--serif); font-size: 2rem; font-weight: 400; color: var(--ink); }
+
+    /* ── ABOUT ── */
+    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: start; }
+    .about-text p { font-size: 0.95rem; color: var(--ink2); line-height: 1.85; margin-bottom: 1rem; }
+    .about-links { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.5rem; }
+    .about-link {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.78rem; font-family: var(--mono); color: var(--ink3);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .about-link:hover { color: var(--accent); }
+    .about-link .arr { color: var(--accent); }
+
+    .edu-item { margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 0.5px solid var(--border); }
+    .edu-item:last-child { border-bottom: none; margin-bottom: 0; }
+    .edu-deg { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+    .edu-school { font-size: 0.78rem; font-family: var(--mono); color: var(--accent); margin: 0.2rem 0; }
+    .edu-meta { font-size: 0.73rem; color: var(--ink3); }
+
+    /* ── SKILLS ── */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .skill-card { padding: 1.25rem 1.25rem 1rem; background: var(--surface2); border-radius: 6px; }
+    .skill-card-title {
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); font-family: var(--mono); margin-bottom: 0.75rem;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .tag {
+      font-size: 0.73rem; font-family: var(--mono); padding: 0.2rem 0.55rem;
+      background: var(--surface); border: 0.5px solid var(--border); border-radius: 3px; color: var(--ink2);
+    }
+
+    /* ── EXPERIENCE ── */
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .exp-item { display: grid; grid-template-columns: 28px 1fr; gap: 1.25rem; padding-bottom: 2.5rem; position: relative; }
+    .exp-dot-col { display: flex; flex-direction: column; align-items: center; padding-top: 5px; }
+    .exp-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .exp-line { width: 1px; background: var(--border); flex: 1; margin-top: 6px; }
+    .exp-item:last-child .exp-line { display: none; }
+    .exp-role { font-size: 1rem; font-weight: 500; color: var(--ink); }
+    .exp-org { font-size: 0.78rem; font-family: var(--mono); color: var(--accent); margin: 0.2rem 0; }
+    .exp-date { font-size: 0.72rem; color: var(--ink3); margin-bottom: 0.75rem; }
+    .exp-list { list-style: none; }
+    .exp-list li {
+      font-size: 0.85rem; color: var(--ink2); line-height: 1.65;
+      padding-left: 1rem; position: relative; margin-bottom: 0.4rem;
+    }
+    .exp-list li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+
+    /* ── PROJECTS ── */
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .proj-card {
+      padding: 1.75rem; border: 0.5px solid var(--border); border-radius: 8px;
+      display: flex; flex-direction: column; gap: 0.75rem;
+      transition: border-color 0.25s, transform 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .proj-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .proj-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+    }
+    .proj-card:hover::after { transform: scaleX(1); }
+    .proj-type {
+      font-size: 0.63rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent2); font-family: var(--mono);
+    }
+    .proj-title { font-size: 1.05rem; font-weight: 500; color: var(--ink); line-height: 1.3; }
+    .proj-desc { font-size: 0.83rem; color: var(--ink2); line-height: 1.7; flex: 1; }
+    .proj-metrics { display: flex; gap: 1.5rem; }
+    .pm { text-align: center; }
+    .pm-val { font-family: var(--serif); font-size: 1.3rem; color: var(--accent); display: block; }
+    .pm-lbl { font-size: 0.62rem; font-family: var(--mono); color: var(--ink3); }
+    .proj-stack { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .stk {
+      font-size: 0.68rem; font-family: var(--mono); padding: 0.15rem 0.5rem;
+      background: var(--surface2); border-radius: 2px; color: var(--ink3);
+    }
+    .proj-link {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-size: 0.75rem; font-family: var(--mono); color: var(--accent3);
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .proj-link:hover { opacity: 0.75; text-decoration: underline; }
+
+    /* ── CONTACT ── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .contact-intro p { font-size: 0.95rem; color: var(--ink2); line-height: 1.8; margin-bottom: 1.5rem; }
+    .contact-cards { display: flex; flex-direction: column; gap: 0.75rem; }
+    .contact-card {
+      display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1.1rem;
+      border: 0.5px solid var(--border); border-radius: 6px; text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .contact-card:hover { border-color: var(--accent); background: var(--surface2); }
+    .cc-icon { font-size: 0.95rem; width: 20px; text-align: center; flex-shrink: 0; }
+    .cc-label { font-size: 0.62rem; color: var(--ink3); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; }
+    .cc-val { font-size: 0.82rem; color: var(--ink); font-family: var(--mono); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 0.5px solid var(--border); padding: 2rem 0;
+    }
+    .footer-inner {
+      max-width: 900px; margin: 0 auto; padding: 0 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.72rem; color: var(--ink3); font-family: var(--mono);
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--surface); border-bottom: 0.5px solid var(--border); padding: 1rem 2rem; gap: 1rem; }
+      .hamburger { display: block; }
+      .hero { padding: 4rem 0 3rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .hero-stats { flex-direction: column; max-width: 100%; }
+      .hero-stat { border-right: none; border-bottom: 0.5px solid var(--border); }
+      .hero-stat:last-child { border-bottom: none; }
+    }
+    @media (max-width: 480px) {
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">Prastuti Pokhrel</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+
+    <!-- HERO -->
+    <div class="hero fade">
+      <div class="hero-kicker">Data Analyst &amp; Developer</div>
+      <h1>Prastuti<br>Pokhrel</h1>
+      <p class="hero-desc">
+        I build data pipelines, predictive models, and full-stack tools that turn raw data into decisions people can act on. M.S. Computer Science · Python · SQL · ML · Visualization.
+      </p>
+      <div class="hero-btns">
+        <a class="btn-primary" href="#projects">View Projects</a>
+        <a class="btn-outline" href="#contact">Get in Touch</a>
+      </div>
+
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about" class="fade">
+      <div class="sec-header">
+        <span class="sec-num">01</span>
+        <h2>About Me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm a Data Analyst with a background in software engineering, passionate about building end-to-end data solutions — from writing optimized SQL queries and cleaning messy datasets, to deploying machine learning models and crafting dashboards stakeholders actually use.
+          </p>
+          <p>
+            With experience across government, academia, and software, I bring a practical, impact-focused lens to every data problem. I care about making insights accessible — not just technically correct, but clearly communicated.
+          </p>
+          <p>
+            When I'm not wrangling data, I'm building apps, contributing to open-source projects, or exploring new ML techniques.
+          </p>
+          <div class="about-links">
+            <a class="about-link" href="https://github.com/prastutipokhrel" target="_blank"><span class="arr">→</span> github.com/prastutipokhrel</a>
+            <a class="about-link" href="https://linkedin.com/in/prastutipokhrel" target="_blank"><span class="arr">→</span> linkedin.com/in/prastutipokhrel</a>
+            <a class="about-link" href="mailto:prasttutipokhrel@gmail.com"><span class="arr">→</span> prasttutipokhrel@gmail.com</a>
+          </div>
+        </div>
+        <div>
+          <div class="edu-item">
+            <div class="edu-deg">M.S., Computer Science</div>
+            <div class="edu-school">Lamar University</div>
+            <div class="edu-meta">Machine Learning · Data Science · DBMS · 2025</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-deg">B.E., Computer Engineering</div>
+            <div class="edu-school">Pokhara University</div>
+            <div class="edu-meta">Nepal · 2021</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="fade">
+      <div class="sec-header">
+        <span class="sec-num">02</span>
+        <h2>Skills &amp; Tools</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-card-title">Data &amp; Analytics</div>
+          <div class="tags">
+            <span class="tag">SQL</span><span class="tag">Tableau</span><span class="tag">Power BI</span>
+            <span class="tag">Excel</span><span class="tag">Statistical Analysis</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">Machine Learning</div>
+          <div class="tags">
+            <span class="tag">scikit-learn</span><span class="tag">Logistic Regression</span>
+            <span class="tag">Predictive Modeling</span><span class="tag">Cross-Validation</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">Programming</div>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span>
+            <span class="tag">Matplotlib</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">Development</div>
+          <div class="tags">
+            <span class="tag">Django</span><span class="tag">Flask</span>
+            <span class="tag">React</span><span class="tag">React Native</span><span class="tag">REST APIs</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">Tools &amp; Platforms</div>
+          <div class="tags">
+            <span class="tag">Git</span><span class="tag">AWS</span><span class="tag">Postman</span>
+            <span class="tag">Nginx</span><span class="tag">Gunicorn</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">Data Engineering</div>
+          <div class="tags">
+            <span class="tag">Data Cleaning</span><span class="tag">ETL Pipelines</span>
+            <span class="tag">DB Design</span><span class="tag">Data Validation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="fade">
+      <div class="sec-header">
+        <span class="sec-num">03</span>
+        <h2>Experience</h2>
+      </div>
+      <div class="timeline">
+
+        <div class="exp-item">
+          <div class="exp-dot-col"><div class="exp-dot"></div><div class="exp-line"></div></div>
+          <div>
+            <div class="exp-role">Full Stack Data Analyst Developer</div>
+            <div class="exp-org">Lamar University — Data, Analytics &amp; Reporting</div>
+            <div class="exp-date">July 2025 — Present · Beaumont, TX</div>
+            <ul class="exp-list">
+              <li>Queried, cleaned &amp; validated institutional student data using SQL and Python to support decision-making.</li>
+              <li>Produced IPEDS-sourced benchmarking reports covering degree conferral trends, employment outlook &amp; rankings.</li>
+              <li>Led expansion of Cardinal Clarity web app into Android/iOS, broadening student accessibility.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-dot-col"><div class="exp-dot"></div><div class="exp-line"></div></div>
+          <div>
+            <div class="exp-role">Graduate Research Assistant</div>
+            <div class="exp-org">Lamar University — QEP &amp; Digital Learning Center</div>
+            <div class="exp-date">June 2024 — May 2025 · Beaumont, TX</div>
+            <ul class="exp-list">
+              <li>Built &amp; deployed a Django quiz platform (Cardinal Clarity) with Nginx &amp; Gunicorn serving 100+ students.</li>
+              <li>Designed responsive UIs with React; developed secure REST APIs; managed PostgreSQL schema updates.</li>
+              <li>Presented platform design and educational impact at the Digital Ticket Learning Technologies Conference.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-dot-col"><div class="exp-dot"></div><div class="exp-line"></div></div>
+          <div>
+            <div class="exp-role">Data Systems Lead</div>
+            <div class="exp-org">Ministry of Land Management</div>
+            <div class="exp-date">June 2021 — Aug 2023 · Kathmandu, Nepal</div>
+            <ul class="exp-list">
+              <li>Led 30-member team converting 500,000+ land records across 40 municipalities at 99% accuracy.</li>
+              <li>Reduced manual processing time by 50% through automated Python workflows for image-based records.</li>
+              <li>Coordinated SQL cross-checks and secure PostgreSQL migration for real-time centralized access.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-dot-col"><div class="exp-dot"></div><div class="exp-line"></div></div>
+          <div>
+            <div class="exp-role">Backend Developer</div>
+            <div class="exp-org">Uniaxial Softwares</div>
+            <div class="exp-date">Sep 2019 — March 2021 · Kathmandu, Nepal</div>
+            <ul class="exp-list">
+              <li>Built Django APIs delivering real-time health monitoring for 20+ client servers.</li>
+              <li>Reduced API latency by 30% through query optimization and caching.</li>
+              <li>Built LeafletJS dashboards for geolocation-based server tracking.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="fade">
+      <div class="sec-header">
+        <span class="sec-num">04</span>
+        <h2>Projects</h2>
+      </div>
+      <div class="projects-grid">
+
+        <div class="proj-card">
+          <div class="proj-type">ML · Predictive Analytics</div>
+          <div class="proj-title">Student Dropout Prediction</div>
+          <p class="proj-desc">
+            Logistic Regression classifier predicting university dropout risk on 4,424 students across 36 features. Production-grade sklearn Pipeline with stratified cross-validation and stakeholder-ready odds ratio insights.
+          </p>
+          <div class="proj-metrics">
+            <div class="pm"><span class="pm-val">0.93</span><span class="pm-lbl">AUC-ROC</span></div>
+            <div class="pm"><span class="pm-val">87.3%</span><span class="pm-lbl">Accuracy</span></div>
+            <div class="pm"><span class="pm-val">0.91</span><span class="pm-lbl">CV AUC</span></div>
+          </div>
+          <div class="proj-stack">
+            <span class="stk">Python</span><span class="stk">scikit-learn</span><span class="stk">Pandas</span><span class="stk">Matplotlib</span>
+          </div>
+          <a class="proj-link" href="https://github.com/prastutipokhrel/student-dropout-prediction" target="_blank">↗ View on GitHub</a>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-type">Data Viz · Institutional Research</div>
+          <div class="proj-title">STEM Student Success Dashboard</div>
+          <p class="proj-desc">
+            Interactive dashboard analyzing 10 years of IPEDS data across enrollment, retention, completion &amp; financial aid — benchmarking Lamar University against 5 Texas peer institutions with a radar chart, KPI cards &amp; funnel views.
+          </p>
+          <div class="proj-metrics">
+            <div class="pm"><span class="pm-val">10yr</span><span class="pm-lbl">IPEDS Data</span></div>
+            <div class="pm"><span class="pm-val">6</span><span class="pm-lbl">Datasets</span></div>
+            <div class="pm"><span class="pm-val">5</span><span class="pm-lbl">Peer Schools</span></div>
+          </div>
+          <div class="proj-stack">
+            <span class="stk">HTML</span><span class="stk">JavaScript</span><span class="stk">Python</span><span class="stk">Chart.js</span>
+          </div>
+          <a class="proj-link" href="https://stem-data-analysis.onrender.com" target="_blank">↗ Live Demo</a>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-type">EdTech · Full Stack</div>
+          <div class="proj-title">Cardinal Clarity — Learning Platform</div>
+          <p class="proj-desc">
+            University quiz platform serving 100+ students, deployed with Django, Nginx &amp; Gunicorn. Expanded to Android/iOS with React Native. Presented at the 2024 Learning Technologies Conference.
+          </p>
+          <div class="proj-stack">
+            <span class="stk">Django</span><span class="stk">React Native</span><span class="stk">PostgreSQL</span><span class="stk">Nginx</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:0.35rem; margin-top:0.25rem;">
+            <a class="proj-link" href="https://www.cardinalclarity.lamar.edu" target="_blank">↗ cardinalclarity.lamar.edu</a>
+            <a class="proj-link" href="https://apps.apple.com/us/app/cardinal-clarity/id6758213128" target="_blank">↗ App Store — iOS App</a>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-type">GovTech · Data Engineering</div>
+          <div class="proj-title">National Land Record Digitization</div>
+          <p class="proj-desc">
+            Led nationwide initiative digitizing 500,000+ physical land records across 40 municipalities into a centralized PostgreSQL system. Automated Python workflows eliminated manual processing and achieved 99% data accuracy.
+          </p>
+          <div class="proj-metrics">
+            <div class="pm"><span class="pm-val">500K+</span><span class="pm-lbl">Records</span></div>
+            <div class="pm"><span class="pm-val">50%</span><span class="pm-lbl">Time Saved</span></div>
+            <div class="pm"><span class="pm-val">99%</span><span class="pm-lbl">Accuracy</span></div>
+          </div>
+          <div class="proj-stack">
+            <span class="stk">Python</span><span class="stk">PostgreSQL</span><span class="stk">SQL</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="fade">
+      <div class="sec-header">
+        <span class="sec-num">05</span>
+        <h2>Get in Touch</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-intro">
+          <p>
+            I'm open to data analyst roles, ML projects, and interesting collaborations. Whether you have a question, a project idea, or just want to connect — my inbox is open.
+          </p>
+          <a class="btn-primary" href="mailto:prasttutipokhrel@gmail.com">Send a Message →</a>
+        </div>
+        <div class="contact-cards">
+          <a class="contact-card" href="mailto:prasttutipokhrel@gmail.com">
+            <span class="cc-icon">✉</span>
+            <div><div class="cc-label">Email</div><div class="cc-val">prasttutipokhrel@gmail.com</div></div>
+          </a>
+          <a class="contact-card" href="https://linkedin.com/in/prastutipokhrel" target="_blank">
+            <span class="cc-icon">in</span>
+            <div><div class="cc-label">LinkedIn</div><div class="cc-val">linkedin.com/in/prastutipokhrel</div></div>
+          </a>
+          <a class="contact-card" href="https://github.com/prastutipokhrel" target="_blank">
+            <span class="cc-icon">&lt;/&gt;</span>
+            <div><div class="cc-label">GitHub</div><div class="cc-val">github.com/prastutipokhrel</div></div>
+          </a>
+          <div class="contact-card" style="cursor:default;">
+            <span class="cc-icon">☎</span>
+            <div><div class="cc-label">Phone</div><div class="cc-val">409-867-4588</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /wrap -->
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>Prastuti Pokhrel · Data Analyst &amp; Developer</span>
+    <span>Beaumont, TX</span>
+  </div>
+</footer>
+
+<script>
+  // Hamburger
+  document.getElementById('hamburger').addEventListener('click', function() {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
